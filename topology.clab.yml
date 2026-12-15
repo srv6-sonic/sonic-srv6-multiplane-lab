@@ -1,0 +1,440 @@
+name: srv6-multiplane-2x2x8
+topology:
+  nodes:
+    leaf1:
+      kind: sonic-vs
+      image: cscarpit/docker-sonic-vs:master.20261214.1
+      binds:
+        - ./configs/sonic/leaf1/config_db.json:/tmp/config_db.json:ro
+        - ./scripts/apply-sonic-config.sh:/tmp/apply-sonic-config.sh:ro
+      exec:
+        - bash /tmp/apply-sonic-config.sh /tmp/config_db.json
+    leaf2:
+      kind: sonic-vs
+      image: cscarpit/docker-sonic-vs:master.20261214.1
+      binds:
+        - ./configs/sonic/leaf2/config_db.json:/tmp/config_db.json:ro
+        - ./scripts/apply-sonic-config.sh:/tmp/apply-sonic-config.sh:ro
+      exec:
+        - bash /tmp/apply-sonic-config.sh /tmp/config_db.json
+    spine11:
+      kind: sonic-vs
+      image: cscarpit/docker-sonic-vs:master.20261214.1
+      binds:
+        - ./configs/sonic/spine11/config_db.json:/tmp/config_db.json:ro
+        - ./scripts/apply-sonic-config.sh:/tmp/apply-sonic-config.sh:ro
+      exec:
+        - bash /tmp/apply-sonic-config.sh /tmp/config_db.json
+    spine12:
+      kind: sonic-vs
+      image: cscarpit/docker-sonic-vs:master.20261214.1
+      binds:
+        - ./configs/sonic/spine12/config_db.json:/tmp/config_db.json:ro
+        - ./scripts/apply-sonic-config.sh:/tmp/apply-sonic-config.sh:ro
+      exec:
+        - bash /tmp/apply-sonic-config.sh /tmp/config_db.json
+    hostA1:
+      kind: linux
+      image: cscarpit/srv6-host:alpine-3.23-iproute2
+      cap-add:
+        - NET_ADMIN
+      cmd: sh -c 'sleep infinity'
+      binds:
+        - ./scripts/configure-host.sh:/tmp/configure-host.sh:ro
+      exec:
+        - /bin/sh /tmp/configure-host.sh hostA1
+    hostA2:
+      kind: linux
+      image: cscarpit/srv6-host:alpine-3.23-iproute2
+      cap-add:
+        - NET_ADMIN
+      cmd: sh -c 'sleep infinity'
+      binds:
+        - ./scripts/configure-host.sh:/tmp/configure-host.sh:ro
+      exec:
+        - /bin/sh /tmp/configure-host.sh hostA2
+  links:
+    - type: veth
+      endpoints:
+        - node: leaf1
+          interface: eth1
+          mac: 02:00:01:01:11:00
+        - node: spine11
+          interface: eth1
+          mac: 02:00:11:01:01:00
+    - type: veth
+      endpoints:
+        - node: leaf1
+          interface: eth2
+          mac: 02:00:01:01:12:00
+        - node: spine12
+          interface: eth1
+          mac: 02:00:12:01:01:00
+    - type: veth
+      endpoints:
+        - node: leaf2
+          interface: eth1
+          mac: 02:00:02:01:11:00
+        - node: spine11
+          interface: eth2
+          mac: 02:00:11:01:02:00
+    - type: veth
+      endpoints:
+        - node: leaf2
+          interface: eth2
+          mac: 02:00:02:01:12:00
+        - node: spine12
+          interface: eth2
+          mac: 02:00:12:01:02:00
+    - type: veth
+      endpoints:
+        - node: leaf1
+          interface: eth17
+          mac: 02:00:01:01:a1:00
+        - node: hostA1
+          interface: eth1
+          mac: 02:00:a1:01:01:00
+    - type: veth
+      endpoints:
+        - node: leaf2
+          interface: eth17
+          mac: 02:00:02:01:a2:00
+        - node: hostA2
+          interface: eth1
+          mac: 02:00:a2:01:02:00
+    - type: veth
+      endpoints:
+        - node: leaf1
+          interface: eth3
+          mac: 02:00:01:02:11:00
+        - node: spine11
+          interface: eth3
+          mac: 02:00:11:02:01:00
+    - type: veth
+      endpoints:
+        - node: leaf1
+          interface: eth4
+          mac: 02:00:01:02:12:00
+        - node: spine12
+          interface: eth3
+          mac: 02:00:12:02:01:00
+    - type: veth
+      endpoints:
+        - node: leaf2
+          interface: eth3
+          mac: 02:00:02:02:11:00
+        - node: spine11
+          interface: eth4
+          mac: 02:00:11:02:02:00
+    - type: veth
+      endpoints:
+        - node: leaf2
+          interface: eth4
+          mac: 02:00:02:02:12:00
+        - node: spine12
+          interface: eth4
+          mac: 02:00:12:02:02:00
+    - type: veth
+      endpoints:
+        - node: leaf1
+          interface: eth18
+          mac: 02:00:01:02:a1:00
+        - node: hostA1
+          interface: eth2
+          mac: 02:00:a1:02:01:00
+    - type: veth
+      endpoints:
+        - node: leaf2
+          interface: eth18
+          mac: 02:00:02:02:a2:00
+        - node: hostA2
+          interface: eth2
+          mac: 02:00:a2:02:02:00
+    - type: veth
+      endpoints:
+        - node: leaf1
+          interface: eth5
+          mac: 02:00:01:03:11:00
+        - node: spine11
+          interface: eth5
+          mac: 02:00:11:03:01:00
+    - type: veth
+      endpoints:
+        - node: leaf1
+          interface: eth6
+          mac: 02:00:01:03:12:00
+        - node: spine12
+          interface: eth5
+          mac: 02:00:12:03:01:00
+    - type: veth
+      endpoints:
+        - node: leaf2
+          interface: eth5
+          mac: 02:00:02:03:11:00
+        - node: spine11
+          interface: eth6
+          mac: 02:00:11:03:02:00
+    - type: veth
+      endpoints:
+        - node: leaf2
+          interface: eth6
+          mac: 02:00:02:03:12:00
+        - node: spine12
+          interface: eth6
+          mac: 02:00:12:03:02:00
+    - type: veth
+      endpoints:
+        - node: leaf1
+          interface: eth19
+          mac: 02:00:01:03:a1:00
+        - node: hostA1
+          interface: eth3
+          mac: 02:00:a1:03:01:00
+    - type: veth
+      endpoints:
+        - node: leaf2
+          interface: eth19
+          mac: 02:00:02:03:a2:00
+        - node: hostA2
+          interface: eth3
+          mac: 02:00:a2:03:02:00
+    - type: veth
+      endpoints:
+        - node: leaf1
+          interface: eth7
+          mac: 02:00:01:04:11:00
+        - node: spine11
+          interface: eth7
+          mac: 02:00:11:04:01:00
+    - type: veth
+      endpoints:
+        - node: leaf1
+          interface: eth8
+          mac: 02:00:01:04:12:00
+        - node: spine12
+          interface: eth7
+          mac: 02:00:12:04:01:00
+    - type: veth
+      endpoints:
+        - node: leaf2
+          interface: eth7
+          mac: 02:00:02:04:11:00
+        - node: spine11
+          interface: eth8
+          mac: 02:00:11:04:02:00
+    - type: veth
+      endpoints:
+        - node: leaf2
+          interface: eth8
+          mac: 02:00:02:04:12:00
+        - node: spine12
+          interface: eth8
+          mac: 02:00:12:04:02:00
+    - type: veth
+      endpoints:
+        - node: leaf1
+          interface: eth20
+          mac: 02:00:01:04:a1:00
+        - node: hostA1
+          interface: eth4
+          mac: 02:00:a1:04:01:00
+    - type: veth
+      endpoints:
+        - node: leaf2
+          interface: eth20
+          mac: 02:00:02:04:a2:00
+        - node: hostA2
+          interface: eth4
+          mac: 02:00:a2:04:02:00
+    - type: veth
+      endpoints:
+        - node: leaf1
+          interface: eth9
+          mac: 02:00:01:05:11:00
+        - node: spine11
+          interface: eth9
+          mac: 02:00:11:05:01:00
+    - type: veth
+      endpoints:
+        - node: leaf1
+          interface: eth10
+          mac: 02:00:01:05:12:00
+        - node: spine12
+          interface: eth9
+          mac: 02:00:12:05:01:00
+    - type: veth
+      endpoints:
+        - node: leaf2
+          interface: eth9
+          mac: 02:00:02:05:11:00
+        - node: spine11
+          interface: eth10
+          mac: 02:00:11:05:02:00
+    - type: veth
+      endpoints:
+        - node: leaf2
+          interface: eth10
+          mac: 02:00:02:05:12:00
+        - node: spine12
+          interface: eth10
+          mac: 02:00:12:05:02:00
+    - type: veth
+      endpoints:
+        - node: leaf1
+          interface: eth21
+          mac: 02:00:01:05:a1:00
+        - node: hostA1
+          interface: eth5
+          mac: 02:00:a1:05:01:00
+    - type: veth
+      endpoints:
+        - node: leaf2
+          interface: eth21
+          mac: 02:00:02:05:a2:00
+        - node: hostA2
+          interface: eth5
+          mac: 02:00:a2:05:02:00
+    - type: veth
+      endpoints:
+        - node: leaf1
+          interface: eth11
+          mac: 02:00:01:06:11:00
+        - node: spine11
+          interface: eth11
+          mac: 02:00:11:06:01:00
+    - type: veth
+      endpoints:
+        - node: leaf1
+          interface: eth12
+          mac: 02:00:01:06:12:00
+        - node: spine12
+          interface: eth11
+          mac: 02:00:12:06:01:00
+    - type: veth
+      endpoints:
+        - node: leaf2
+          interface: eth11
+          mac: 02:00:02:06:11:00
+        - node: spine11
+          interface: eth12
+          mac: 02:00:11:06:02:00
+    - type: veth
+      endpoints:
+        - node: leaf2
+          interface: eth12
+          mac: 02:00:02:06:12:00
+        - node: spine12
+          interface: eth12
+          mac: 02:00:12:06:02:00
+    - type: veth
+      endpoints:
+        - node: leaf1
+          interface: eth22
+          mac: 02:00:01:06:a1:00
+        - node: hostA1
+          interface: eth6
+          mac: 02:00:a1:06:01:00
+    - type: veth
+      endpoints:
+        - node: leaf2
+          interface: eth22
+          mac: 02:00:02:06:a2:00
+        - node: hostA2
+          interface: eth6
+          mac: 02:00:a2:06:02:00
+    - type: veth
+      endpoints:
+        - node: leaf1
+          interface: eth13
+          mac: 02:00:01:07:11:00
+        - node: spine11
+          interface: eth13
+          mac: 02:00:11:07:01:00
+    - type: veth
+      endpoints:
+        - node: leaf1
+          interface: eth14
+          mac: 02:00:01:07:12:00
+        - node: spine12
+          interface: eth13
+          mac: 02:00:12:07:01:00
+    - type: veth
+      endpoints:
+        - node: leaf2
+          interface: eth13
+          mac: 02:00:02:07:11:00
+        - node: spine11
+          interface: eth14
+          mac: 02:00:11:07:02:00
+    - type: veth
+      endpoints:
+        - node: leaf2
+          interface: eth14
+          mac: 02:00:02:07:12:00
+        - node: spine12
+          interface: eth14
+          mac: 02:00:12:07:02:00
+    - type: veth
+      endpoints:
+        - node: leaf1
+          interface: eth23
+          mac: 02:00:01:07:a1:00
+        - node: hostA1
+          interface: eth7
+          mac: 02:00:a1:07:01:00
+    - type: veth
+      endpoints:
+        - node: leaf2
+          interface: eth23
+          mac: 02:00:02:07:a2:00
+        - node: hostA2
+          interface: eth7
+          mac: 02:00:a2:07:02:00
+    - type: veth
+      endpoints:
+        - node: leaf1
+          interface: eth15
+          mac: 02:00:01:08:11:00
+        - node: spine11
+          interface: eth15
+          mac: 02:00:11:08:01:00
+    - type: veth
+      endpoints:
+        - node: leaf1
+          interface: eth16
+          mac: 02:00:01:08:12:00
+        - node: spine12
+          interface: eth15
+          mac: 02:00:12:08:01:00
+    - type: veth
+      endpoints:
+        - node: leaf2
+          interface: eth15
+          mac: 02:00:02:08:11:00
+        - node: spine11
+          interface: eth16
+          mac: 02:00:11:08:02:00
+    - type: veth
+      endpoints:
+        - node: leaf2
+          interface: eth16
+          mac: 02:00:02:08:12:00
+        - node: spine12
+          interface: eth16
+          mac: 02:00:12:08:02:00
+    - type: veth
+      endpoints:
+        - node: leaf1
+          interface: eth24
+          mac: 02:00:01:08:a1:00
+        - node: hostA1
+          interface: eth8
+          mac: 02:00:a1:08:01:00
+    - type: veth
+      endpoints:
+        - node: leaf2
+          interface: eth24
+          mac: 02:00:02:08:a2:00
+        - node: hostA2
+          interface: eth8
+          mac: 02:00:a2:08:02:00

@@ -1,0 +1,400 @@
+{
+  "PORT": {
+    "Ethernet0": {
+      "admin_status": "up"
+    },
+    "Ethernet4": {
+      "admin_status": "up"
+    },
+    "Ethernet8": {
+      "admin_status": "up"
+    },
+    "Ethernet12": {
+      "admin_status": "up"
+    },
+    "Ethernet16": {
+      "admin_status": "up"
+    },
+    "Ethernet20": {
+      "admin_status": "up"
+    },
+    "Ethernet24": {
+      "admin_status": "up"
+    },
+    "Ethernet28": {
+      "admin_status": "up"
+    },
+    "Ethernet32": {
+      "admin_status": "up"
+    },
+    "Ethernet36": {
+      "admin_status": "up"
+    },
+    "Ethernet40": {
+      "admin_status": "up"
+    },
+    "Ethernet44": {
+      "admin_status": "up"
+    },
+    "Ethernet48": {
+      "admin_status": "up"
+    },
+    "Ethernet52": {
+      "admin_status": "up"
+    },
+    "Ethernet56": {
+      "admin_status": "up"
+    },
+    "Ethernet60": {
+      "admin_status": "up"
+    }
+  },
+  "INTERFACE": {
+    "Ethernet0": {
+      "ipv6_use_link_local_only": "enable",
+      "mac_addr": "02:00:11:01:01:00"
+    },
+    "Ethernet4": {
+      "ipv6_use_link_local_only": "enable",
+      "mac_addr": "02:00:11:01:02:00"
+    },
+    "Ethernet8": {
+      "ipv6_use_link_local_only": "enable",
+      "mac_addr": "02:00:11:02:01:00"
+    },
+    "Ethernet12": {
+      "ipv6_use_link_local_only": "enable",
+      "mac_addr": "02:00:11:02:02:00"
+    },
+    "Ethernet16": {
+      "ipv6_use_link_local_only": "enable",
+      "mac_addr": "02:00:11:03:01:00"
+    },
+    "Ethernet20": {
+      "ipv6_use_link_local_only": "enable",
+      "mac_addr": "02:00:11:03:02:00"
+    },
+    "Ethernet24": {
+      "ipv6_use_link_local_only": "enable",
+      "mac_addr": "02:00:11:04:01:00"
+    },
+    "Ethernet28": {
+      "ipv6_use_link_local_only": "enable",
+      "mac_addr": "02:00:11:04:02:00"
+    },
+    "Ethernet32": {
+      "ipv6_use_link_local_only": "enable",
+      "mac_addr": "02:00:11:05:01:00"
+    },
+    "Ethernet36": {
+      "ipv6_use_link_local_only": "enable",
+      "mac_addr": "02:00:11:05:02:00"
+    },
+    "Ethernet40": {
+      "ipv6_use_link_local_only": "enable",
+      "mac_addr": "02:00:11:06:01:00"
+    },
+    "Ethernet44": {
+      "ipv6_use_link_local_only": "enable",
+      "mac_addr": "02:00:11:06:02:00"
+    },
+    "Ethernet48": {
+      "ipv6_use_link_local_only": "enable",
+      "mac_addr": "02:00:11:07:01:00"
+    },
+    "Ethernet52": {
+      "ipv6_use_link_local_only": "enable",
+      "mac_addr": "02:00:11:07:02:00"
+    },
+    "Ethernet56": {
+      "ipv6_use_link_local_only": "enable",
+      "mac_addr": "02:00:11:08:01:00"
+    },
+    "Ethernet60": {
+      "ipv6_use_link_local_only": "enable",
+      "mac_addr": "02:00:11:08:02:00"
+    }
+  },
+  "LOOPBACK_INTERFACE": {
+    "Loopback0": {},
+    "Loopback0|FCBB:BB00:11::1/128": {}
+  },
+  "SRV6_MY_LOCATORS": {
+    "LOC1": {
+      "prefix": "fcbb:bb01:11::"
+    },
+    "LOC2": {
+      "prefix": "fcbb:bb02:11::"
+    },
+    "LOC3": {
+      "prefix": "fcbb:bb03:11::"
+    },
+    "LOC4": {
+      "prefix": "fcbb:bb04:11::"
+    },
+    "LOC5": {
+      "prefix": "fcbb:bb05:11::"
+    },
+    "LOC6": {
+      "prefix": "fcbb:bb06:11::"
+    },
+    "LOC7": {
+      "prefix": "fcbb:bb07:11::"
+    },
+    "LOC8": {
+      "prefix": "fcbb:bb08:11::"
+    }
+  },
+  "SRV6_MY_SIDS": {
+    "LOC1|FCBB:BB01:11::/48": {
+      "action": "uN"
+    },
+    "LOC2|FCBB:BB02:11::/48": {
+      "action": "uN"
+    },
+    "LOC3|FCBB:BB03:11::/48": {
+      "action": "uN"
+    },
+    "LOC4|FCBB:BB04:11::/48": {
+      "action": "uN"
+    },
+    "LOC5|FCBB:BB05:11::/48": {
+      "action": "uN"
+    },
+    "LOC6|FCBB:BB06:11::/48": {
+      "action": "uN"
+    },
+    "LOC7|FCBB:BB07:11::/48": {
+      "action": "uN"
+    },
+    "LOC8|FCBB:BB08:11::/48": {
+      "action": "uN"
+    },
+    "LOC1|FCBB:BB01:FE01::/48": {
+      "action": "uA",
+      "interface": "Ethernet0"
+    },
+    "LOC1|FCBB:BB01:11:FE01::/64": {
+      "action": "uA",
+      "interface": "Ethernet0"
+    },
+    "LOC1|FCBB:BB01:FE02::/48": {
+      "action": "uA",
+      "interface": "Ethernet4"
+    },
+    "LOC1|FCBB:BB01:11:FE02::/64": {
+      "action": "uA",
+      "interface": "Ethernet4"
+    },
+    "LOC2|FCBB:BB02:FE01::/48": {
+      "action": "uA",
+      "interface": "Ethernet8"
+    },
+    "LOC2|FCBB:BB02:11:FE01::/64": {
+      "action": "uA",
+      "interface": "Ethernet8"
+    },
+    "LOC2|FCBB:BB02:FE02::/48": {
+      "action": "uA",
+      "interface": "Ethernet12"
+    },
+    "LOC2|FCBB:BB02:11:FE02::/64": {
+      "action": "uA",
+      "interface": "Ethernet12"
+    },
+    "LOC3|FCBB:BB03:FE01::/48": {
+      "action": "uA",
+      "interface": "Ethernet16"
+    },
+    "LOC3|FCBB:BB03:11:FE01::/64": {
+      "action": "uA",
+      "interface": "Ethernet16"
+    },
+    "LOC3|FCBB:BB03:FE02::/48": {
+      "action": "uA",
+      "interface": "Ethernet20"
+    },
+    "LOC3|FCBB:BB03:11:FE02::/64": {
+      "action": "uA",
+      "interface": "Ethernet20"
+    },
+    "LOC4|FCBB:BB04:FE01::/48": {
+      "action": "uA",
+      "interface": "Ethernet24"
+    },
+    "LOC4|FCBB:BB04:11:FE01::/64": {
+      "action": "uA",
+      "interface": "Ethernet24"
+    },
+    "LOC4|FCBB:BB04:FE02::/48": {
+      "action": "uA",
+      "interface": "Ethernet28"
+    },
+    "LOC4|FCBB:BB04:11:FE02::/64": {
+      "action": "uA",
+      "interface": "Ethernet28"
+    },
+    "LOC5|FCBB:BB05:FE01::/48": {
+      "action": "uA",
+      "interface": "Ethernet32"
+    },
+    "LOC5|FCBB:BB05:11:FE01::/64": {
+      "action": "uA",
+      "interface": "Ethernet32"
+    },
+    "LOC5|FCBB:BB05:FE02::/48": {
+      "action": "uA",
+      "interface": "Ethernet36"
+    },
+    "LOC5|FCBB:BB05:11:FE02::/64": {
+      "action": "uA",
+      "interface": "Ethernet36"
+    },
+    "LOC6|FCBB:BB06:FE01::/48": {
+      "action": "uA",
+      "interface": "Ethernet40"
+    },
+    "LOC6|FCBB:BB06:11:FE01::/64": {
+      "action": "uA",
+      "interface": "Ethernet40"
+    },
+    "LOC6|FCBB:BB06:FE02::/48": {
+      "action": "uA",
+      "interface": "Ethernet44"
+    },
+    "LOC6|FCBB:BB06:11:FE02::/64": {
+      "action": "uA",
+      "interface": "Ethernet44"
+    },
+    "LOC7|FCBB:BB07:FE01::/48": {
+      "action": "uA",
+      "interface": "Ethernet48"
+    },
+    "LOC7|FCBB:BB07:11:FE01::/64": {
+      "action": "uA",
+      "interface": "Ethernet48"
+    },
+    "LOC7|FCBB:BB07:FE02::/48": {
+      "action": "uA",
+      "interface": "Ethernet52"
+    },
+    "LOC7|FCBB:BB07:11:FE02::/64": {
+      "action": "uA",
+      "interface": "Ethernet52"
+    },
+    "LOC8|FCBB:BB08:FE01::/48": {
+      "action": "uA",
+      "interface": "Ethernet56"
+    },
+    "LOC8|FCBB:BB08:11:FE01::/64": {
+      "action": "uA",
+      "interface": "Ethernet56"
+    },
+    "LOC8|FCBB:BB08:FE02::/48": {
+      "action": "uA",
+      "interface": "Ethernet60"
+    },
+    "LOC8|FCBB:BB08:11:FE02::/64": {
+      "action": "uA",
+      "interface": "Ethernet60"
+    }
+  },
+  "STATIC_ROUTE": {
+    "fcbb:bb01:1::/48": {
+      "nexthop": "fe80::1ff:fe01:1100",
+      "ifname": "Ethernet0"
+    },
+    "fcbb:bb01:2::/48": {
+      "nexthop": "fe80::2ff:fe01:1100",
+      "ifname": "Ethernet4"
+    },
+    "fcbb:bb01:12::/48": {
+      "nexthop": "fe80::1ff:fe01:1100",
+      "ifname": "Ethernet0"
+    },
+    "fcbb:bb02:1::/48": {
+      "nexthop": "fe80::1ff:fe02:1100",
+      "ifname": "Ethernet8"
+    },
+    "fcbb:bb02:2::/48": {
+      "nexthop": "fe80::2ff:fe02:1100",
+      "ifname": "Ethernet12"
+    },
+    "fcbb:bb02:12::/48": {
+      "nexthop": "fe80::1ff:fe02:1100",
+      "ifname": "Ethernet8"
+    },
+    "fcbb:bb03:1::/48": {
+      "nexthop": "fe80::1ff:fe03:1100",
+      "ifname": "Ethernet16"
+    },
+    "fcbb:bb03:2::/48": {
+      "nexthop": "fe80::2ff:fe03:1100",
+      "ifname": "Ethernet20"
+    },
+    "fcbb:bb03:12::/48": {
+      "nexthop": "fe80::1ff:fe03:1100",
+      "ifname": "Ethernet16"
+    },
+    "fcbb:bb04:1::/48": {
+      "nexthop": "fe80::1ff:fe04:1100",
+      "ifname": "Ethernet24"
+    },
+    "fcbb:bb04:2::/48": {
+      "nexthop": "fe80::2ff:fe04:1100",
+      "ifname": "Ethernet28"
+    },
+    "fcbb:bb04:12::/48": {
+      "nexthop": "fe80::1ff:fe04:1100",
+      "ifname": "Ethernet24"
+    },
+    "fcbb:bb05:1::/48": {
+      "nexthop": "fe80::1ff:fe05:1100",
+      "ifname": "Ethernet32"
+    },
+    "fcbb:bb05:2::/48": {
+      "nexthop": "fe80::2ff:fe05:1100",
+      "ifname": "Ethernet36"
+    },
+    "fcbb:bb05:12::/48": {
+      "nexthop": "fe80::1ff:fe05:1100",
+      "ifname": "Ethernet32"
+    },
+    "fcbb:bb06:1::/48": {
+      "nexthop": "fe80::1ff:fe06:1100",
+      "ifname": "Ethernet40"
+    },
+    "fcbb:bb06:2::/48": {
+      "nexthop": "fe80::2ff:fe06:1100",
+      "ifname": "Ethernet44"
+    },
+    "fcbb:bb06:12::/48": {
+      "nexthop": "fe80::1ff:fe06:1100",
+      "ifname": "Ethernet40"
+    },
+    "fcbb:bb07:1::/48": {
+      "nexthop": "fe80::1ff:fe07:1100",
+      "ifname": "Ethernet48"
+    },
+    "fcbb:bb07:2::/48": {
+      "nexthop": "fe80::2ff:fe07:1100",
+      "ifname": "Ethernet52"
+    },
+    "fcbb:bb07:12::/48": {
+      "nexthop": "fe80::1ff:fe07:1100",
+      "ifname": "Ethernet48"
+    },
+    "fcbb:bb08:1::/48": {
+      "nexthop": "fe80::1ff:fe08:1100",
+      "ifname": "Ethernet56"
+    },
+    "fcbb:bb08:2::/48": {
+      "nexthop": "fe80::2ff:fe08:1100",
+      "ifname": "Ethernet60"
+    },
+    "fcbb:bb08:12::/48": {
+      "nexthop": "fe80::1ff:fe08:1100",
+      "ifname": "Ethernet56"
+    }
+  }
+}
